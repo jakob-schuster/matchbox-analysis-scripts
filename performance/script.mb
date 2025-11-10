@@ -1,0 +1,7 @@
+bcs = csv('barcodes.csv')
+
+read matches {
+  [_ b.seq _] for b in bcs =>
+    b.id.count!()
+  [_] => read.out!('unknown.fq')
+}

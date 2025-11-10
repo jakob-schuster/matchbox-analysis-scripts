@@ -1,0 +1,16 @@
+primer = CTACACGACGCTCTTCCGATCT
+bc = csv('barcodes.csv')
+
+if read matches {
+    [_ primer~0.2 rest:_] => {
+        if rest matches [b.seq umi:|10| _] for b in bc => {
+            read.tag('predicted={b.seq} umi={umi.seq}').out!('out.fq')
+        }
+    }
+
+    [rest:_ -primer~0.2 _] => {
+        if rest matches [_ umi:|10| -b.seq] for b in bc => {
+            read.tag('predicted={b.seq} umi={-umi.seq}').out!('out.fq')
+        }
+    }
+}

@@ -1,0 +1,11 @@
+linker1 = GTGGCCGATGTTTCGCATCGGCGTACGACT
+linker2 = ATCCACGTGCTTGAGACTGTGG
+oligo_bcs = csv('data/barcodes/bc_8nt_v1.csv')
+
+if read is [_ umi:|10| bc3.seq linker1 bc2.seq linker2 bc1.seq rest:_ ] for bc1 in oligo_bcs, bc2 in oligo_bcs, bc3 in oligo_bcs =>
+    count!('found_reference')
+
+if read is [_ umi:|10| bc3:|8| linker1 bc2:|8| linker2 bc1:|8| rest:_ ] =>
+    count!('found_linkers')
+
+count!('total')

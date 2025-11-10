@@ -1,0 +1,8 @@
+if read.r1.id.find_first('of1') != -1 {
+  flexiplexbc = read.r1.id.slice(0,16)
+  loc = read.r2.desc.find_first('barcode=') + 8
+  bc = read.r2.desc.slice(loc, (loc + 16))
+  #stdout!('{bc} vs {flexiplexbc}')
+
+  count!(flexiplexbc == bc, name=args.out)
+}

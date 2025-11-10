@@ -1,0 +1,1 @@
+count!(read.barcode == read.seq or -read.barcode == read.seq, name=args.out)

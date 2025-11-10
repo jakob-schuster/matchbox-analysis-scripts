@@ -1,0 +1,1 @@
+@extract {tag_A}<xxx>{tag_B}

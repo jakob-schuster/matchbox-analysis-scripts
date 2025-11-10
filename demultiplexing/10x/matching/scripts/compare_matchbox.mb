@@ -1,0 +1,7 @@
+loc = read.desc.find_first('barcode=') + 8
+bc = read.desc.slice(loc, (loc + 16))
+
+predicted_loc = read.desc.find_first('predicted=') + 10
+predicted = read.desc.slice(predicted_loc, (predicted_loc + 16))
+
+count!(bc == predicted, name=args.out)

@@ -1,0 +1,14 @@
+refs = csv(args.refs)
+
+if read is [start:_ AAAAAAA _] => {
+	if start is [_ target:|47| -ref.barcode] for ref in refs => {
+		# edited = (-target.seq) == ref.edited
+		# '{read.id},{ref.barcode},{ref.substitution},{edited}'.out!(args.out)
+		edited = distance(-target.seq, ref.unedited) > distance(-target.seq, ref.edited)
+		if edited => average!(1, name=ref.barcode)
+		   true => average!(0, name=ref.barcode)
+		#if (-target.seq) == ref.unedited => average!(0, name=ref.barcode)
+		#   (-target.seq) == ref.edited => average!(1, name=ref.barcode)
+		#count!(ref.barcode, name='barcodes')
+	}
+}

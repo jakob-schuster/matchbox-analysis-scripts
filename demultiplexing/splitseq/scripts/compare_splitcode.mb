@@ -1,0 +1,1 @@
+count!('{read.mb_bc1==read.bc1}-{read.mb_bc2==read.bc2}-{read.mb_bc3==read.bc3}')

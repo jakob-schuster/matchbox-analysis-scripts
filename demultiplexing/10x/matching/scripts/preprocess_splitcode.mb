@@ -1,0 +1,13 @@
+# first, get original read id
+id = read.id.slice(0, read.id.find_first(':'))
+
+if read.id.find_first('[barcode]') != -1 {
+    bc = read.desc.slice(read.desc.len()-16, read.desc.len())
+    '{id},{bc}'.stdout!()
+
+} else if read.id.find_first('[revbarcode]') != -1 {
+    bc = read.desc.slice(read.desc.len()-16, read.desc.len())
+
+    '{id},{-bc}'.stdout!()
+}
+

@@ -1,0 +1,2 @@
+'{read.mb_bc1}-{read.mb_bc2}-{read.mb_bc3}'.count!(name='matchbox')
+'{read.bc1}-{read.bc2}-{read.bc3}'.count!(name='LR-splitpipe')

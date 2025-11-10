@@ -1,0 +1,7 @@
+@extract {barcode}<umi[10]>
+@extract <~umi[10]>{revbarcode}
+group   id tag  distance    minFindsG   maxFindsG   next
+prims   primer  CTACACGACGCTCTTCCGATCT  :3:3    1   1   {barcode}0-0
+prims   revprimer  AGATCGGAAGAGCGTCGTGTAG  :3:3 1   1
+bc  barcode barcodes.txt    2   1  1
+bc   revbarcode rev_barcodes.txt 2   1   1  {revprimer}0-0

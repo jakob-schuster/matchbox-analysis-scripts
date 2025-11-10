@@ -1,0 +1,35 @@
+# args
+#   tso : the template-switching oligo
+#   rtp : the reverse-transcription primer
+#   out : the output file
+#   unknowns_out : the output file for unknown reads
+
+tso = args.tso
+rtp = args.rtp
+
+if read matches { 
+  [_ tso _ -tso _] => {
+    count!('tso-tso artefact', name=args.name)
+    read.tag('strand=?').out!(args.unknowns_out)
+  }
+
+  [_ rtp _ -rtp _] => {
+    count!('rtp-rtp artefact', name=args.name)
+    read.tag('strand=?').out!(args.unknowns_out)
+  }
+
+  [_ tso _ -rtp _] => {
+    read.tag('strand=+').out!(args.out)
+    count!('+', name=args.name)
+  }
+
+  [_ rtp _ -tso _] => {
+    read.tag('strand=-').out!(args.out)
+    count!('-', name=args.name)
+  }
+
+  [_] => {
+    read.tag('strand=?').out!(args.unknowns_out)
+    count!('?', name=args.name)
+  }
+}

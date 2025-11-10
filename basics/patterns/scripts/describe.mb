@@ -1,0 +1,9 @@
+primers = {
+    tso = TTTCTGTTGGTGCTGATATTGCTGGG
+    rtp = ACTTGCCTGTCGCTCTATCTTCTTTTTTTTTT
+}
+
+read.describe(
+    primers,
+    error_rate = 0.2, reverse_complement = true
+) |> count!(name='patterns')

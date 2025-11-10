@@ -1,0 +1,3 @@
+if read.flag.unmapped() {
+    read.out!('out.sam')
+}

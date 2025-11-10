@@ -1,0 +1,10 @@
+primer = CTACACGACGCTCTTCCGATCT
+
+if read is
+    [_ primer b:|8| _] => {
+        if b.qual.to_qscores().min() >= 15 => b.count!()
+    }
+
+    [ _ b:|8| -primer _] => {
+        if b.qual.to_qscores().min() >= 15 => (-b).count!()
+    }

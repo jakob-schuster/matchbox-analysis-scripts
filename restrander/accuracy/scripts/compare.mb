@@ -1,0 +1,10 @@
+# locate the 'true_strand' tag
+a = read.desc.find_first('reference=')
+reference = read.desc.slice(a + 10, a + 11)
+
+# locate the 'strand' tag
+b = read.desc.find_first('strand=')
+predicted = read.desc.slice(b + 7, b + 8)
+
+# compare the two
+(reference == predicted).count!(name=args.name)

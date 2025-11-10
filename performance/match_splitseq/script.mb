@@ -1,0 +1,5 @@
+linker1 = GTGGCCGATGTTTCGCATCGGCGTACGACT
+linker2 = ATCCACGTGCTTGAGACTGTGG
+
+if read matches [_ umi:|10| bc3:|8| linker1 bc2:|8| linker2 bc1:|8| rest:_ ] =>
+    '{read.id}\t{bc1.seq}\t{bc2.seq}\t{bc3.seq}\t{umi.seq}'.stdout!()

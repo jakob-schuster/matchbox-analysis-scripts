@@ -1,0 +1,3 @@
+@extract {primer}<bc[16]>
+group	id	tag	distance	maxFindsG
+primers	primer	CTACACGACGCTCTTCCGATCT	0	1

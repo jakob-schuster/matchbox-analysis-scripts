@@ -1,0 +1,4 @@
+if read matches [_ TTTCTGTTGGTGCTGATATTGCTGGG _] => {
+  # same as script from paper, but it just counts matches instead of outputting them
+  read.id.count!(name=args.name)
+}

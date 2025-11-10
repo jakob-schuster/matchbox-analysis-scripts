@@ -1,0 +1,13 @@
+# only include mapped reads
+if read.rname != '*' and read.seq != '*' {
+  new_read = {
+    id = read.id, seq = read.seq, qual = read.qual, desc = ''
+  }
+  
+  # check if the read is forward or reverse
+  if read.flag.reverse_strand() {
+    (-new_read).tag('reference=-').out!(args.out)
+  } else {
+    new_read.tag('reference=+').out!(args.out)
+  }
+}

@@ -1,0 +1,8 @@
+tso = TTTCTGTTGGTGCTGATATTGCTGGG
+
+if read matches {
+    [_ tso _] => read.out!('grepped.fq')
+    [_ -tso _] => read.out!('grepped.fq')
+}
+
+

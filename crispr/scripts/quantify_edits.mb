@@ -1,0 +1,11 @@
+guides = csv(args.guides)
+
+if read matches [start:_ AAAAAAA _] => {
+	if start matches [_ target:|47| -g.barcode] for g in guides => {
+    if distance(-target.seq, g.unedited) > distance(-target.seq, g.edited) {
+      mean!(1, name=g.barcode)
+    } else {
+      mean!(0, name=g.barcode)
+    }
+	}
+}

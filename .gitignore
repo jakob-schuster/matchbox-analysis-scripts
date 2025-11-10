@@ -1,0 +1,39 @@
+*.nextflow*
+*/work*
+*/*/work*
+*/tools/*
+*.sam
+*.RData
+*.Rhistory
+
+conda*
+
+# exclude raw data
+*/data
+*/*/data
+*/*/*/data
+
+# exclude generated data
+*/generated
+*/*/generated
+*/*/*/generated
+
+# exclude tools
+*tools
+
+# exclude swapfiles
+*.swp
+*.swo
+*.swm
+*.swn
+
+# not related to core paper
+sine
+3caper
+
+# nextflow logs
+*.nextflow.log*
+
+# large files
+*.fastq.gz
+*.fa.gz

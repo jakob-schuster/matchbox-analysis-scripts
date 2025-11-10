@@ -1,0 +1,3 @@
+if read matches [_ TTTCTGTTGGTGCTGATATTGCTGGG _] => {
+  read |> out!('grepped.fq')
+}

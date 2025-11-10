@@ -1,0 +1,7 @@
+tso = TTTCTGTTGGTGCTGATATTGCTGGG
+rtp = ACTTGCCTGTCGCTCTATCTTCTTTTTTTTTT
+
+if read matches {
+    [_ tso mid:_ -rtp _] => mid.out!('trimmed.fq')
+    [_ rtp mid:_ -tso _] => (-mid).out!('trimmed.fq')
+}

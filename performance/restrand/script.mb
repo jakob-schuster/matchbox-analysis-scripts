@@ -1,0 +1,145 @@
+tso = args.tso
+rtp = args.rtp
+
+polyA = AAAAAAAAAAAA
+
+count!('total', name=args.name)
+
+if read matches {
+  [_ |200:(_ polyA~0 _)|] => {
+    if read matches {
+      [|200:(_ (-polyA)~0 _)| _] => {
+        if read matches {
+          [|200:(_ tso _)| _] => {
+            if read matches {
+              [_ -tso _] => {
+                count!('tso-tso artefact', name=args.name)
+                read.tag('strand=?').out!(args.unknowns_out)
+              }
+              [|200:(_ rtp _)| _] => {
+                count!('?', name=args.name)
+                read.tag('strand=?').out!(args.unknowns_out)
+              }
+              [_] => {
+                count!('+', name=args.name)
+                read.tag('strand=+').out!(args.out)
+              }
+            }
+          }
+          [|200:(_ rtp _)| _] => {
+            if read matches {
+              [_ -rtp _] => {
+                count!('rtp-rtp artefact', name=args.name)
+                read.tag('strand=?').out!(args.unknowns_out)
+              }
+              [|200:(_ tso _)| _] => {
+                count!('?', name=args.name)
+                read.tag('strand=?').out!(args.unknowns_out)
+              }
+              [_] => {
+                count!('-', name=args.name)
+                read.tag('strand=-').out!(args.out)
+              }
+            }
+          }
+          [_] => {
+            count!('?', name=args.name)
+            read.tag('strand=?').out!(args.unknowns_out)
+          }
+        }
+      }
+      [_] => {
+        count!('+', name=args.name)
+        read.tag('strand=+').out!(args.out)
+      }
+    }
+  }
+  [|200:(_ (-polyA)~0 _)| _] => {
+    if read matches {
+      [_ |200:(_ polyA~0 _)|] => {
+        if read matches {
+          [|200:(_ tso _)| _] => {
+            if read matches {
+              [_ -tso _] => {
+                count!('tso-tso artefact', name=args.name)
+                read.tag('strand=?').out!(args.unknowns_out)
+              }
+              [|200:(_ rtp _)| _] => {
+                count!('?', name=args.name)
+                read.tag('strand=?').out!(args.unknowns_out)
+              }
+              [_] => {
+                count!('+', name=args.name)
+                read.tag('strand=+').out!(args.out)
+              }
+            }
+          }
+          [|200:(_ rtp _)| _] => {
+            if read matches {
+              [_ -rtp _] => {
+                count!('rtp-rtp artefact', name=args.name)
+                read.tag('strand=?').out!(args.unknowns_out)
+              }
+              [|200:(_ tso _)| _] => {
+                count!('?', name=args.name)
+                read.tag('strand=?').out!(args.unknowns_out)
+              }
+              [_] => {
+                count!('-', name=args.name)
+                read.tag('strand=-').out!(args.out)
+              }
+            }
+          }
+          [_] => {
+            count!('?', name=args.name)
+            read.tag('strand=?').out!(args.unknowns_out)
+          }
+        }
+      }
+      [_] => {
+        count!('-', name=args.name)
+        read.tag('strand=-').out!(args.out)
+      }
+    }
+  }
+  [_] => {
+    if read matches {
+      [|200:(_ tso _)| _] => {
+        if read matches {
+          [_ -tso _] => {
+            count!('tso-tso artefact', name=args.name)
+            read.tag('strand=?').out!(args.unknowns_out)
+          }
+          [|200:(_ rtp _)| _] => {
+            count!('?', name=args.name)
+            read.tag('strand=?').out!(args.unknowns_out)
+          }
+          [_] => {
+            count!('+', name=args.name)
+            read.tag('strand=+').out!(args.out)
+          }
+        }
+      }
+      [|200:(_ rtp _)| _] => {
+        if read matches {
+          [_ -rtp _] => {
+            count!('rtp-rtp artefact', name=args.name)
+            read.tag('strand=?').out!(args.unknowns_out)
+          }
+          [|200:(_ tso _)| _] => {
+            count!('?', name=args.name)
+            read.tag('strand=?').out!(args.unknowns_out)
+          }
+          [_] => {
+            count!('-', name=args.name)
+            read.tag('strand=-').out!(args.out)
+          }
+        }
+      }
+      [_] => {
+        count!('?', name=args.name)
+        read.tag('strand=?').out!(args.unknowns_out)
+      }
+    }
+  }
+}
